@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S.E.R.I | UiTM Cawangan Perlis</title>
+<style>
+:root{--p:#493477;--p2:#7054a2;--ink:#263247;--muted:#687386;--line:#e4e7ee;--lav:#f0edf7;--blue:#eaf2fb}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:transparent;color:var(--ink)}
+.widget{width:100%;max-width:460px;height:min(760px,94vh);min-height:540px;margin:auto;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:white;box-shadow:0 8px 28px #1b23401a;display:flex;flex-direction:column}
+header{background:linear-gradient(135deg,var(--p),#65529a);color:white;padding:17px}.brand{display:flex;align-items:center;gap:12px}.logo{width:43px;height:43px;border-radius:50%;background:#ffffff24;display:grid;place-items:center;font-size:24px}h1{font-size:19px;margin:0 0 4px;letter-spacing:1px}.sub{font-size:11px;color:#e8e1f5}.status{margin-left:auto;font-size:10px;background:#ffffff20;border-radius:20px;padding:6px 8px;white-space:nowrap}
+.notice{padding:10px 13px;background:#fff8e8;color:#76531b;font-size:11px;line-height:1.5;border-bottom:1px solid #f1e4c7}
+.messages{padding:15px 13px;overflow-y:auto;flex:1;background:linear-gradient(#fff,#fbfbfe)}.msg{max-width:93%;padding:11px 12px;border-radius:14px;margin:0 0 10px;font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.bot{background:var(--lav);color:#35264f;border-bottom-left-radius:4px}.user{background:var(--blue);margin-left:auto;border-bottom-right-radius:4px}
+.quick{display:flex;flex-wrap:wrap;gap:7px;margin:3px 0 12px}.quick button,.action{border:1px solid #d9d1e8;background:white;color:#4d3973;border-radius:18px;padding:8px 10px;font-size:11px;cursor:pointer}.quick button:hover,.action:hover{background:#f4f0fa}.actions{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 12px}.action{display:inline-block;text-decoration:none}
+.composer{padding:10px;border-top:1px solid var(--line);display:flex;gap:8px;background:white}input{flex:1;min-width:0;border:1px solid #d8dce5;border-radius:22px;padding:11px 13px;font-size:13px;outline:none}input:focus{border-color:var(--p2)}.send{border:0;border-radius:50%;width:42px;height:42px;background:var(--p);color:white;font-size:17px;cursor:pointer}
+footer{padding:8px 12px;text-align:center;color:#7b8290;font-size:10px;background:#fff}
+@media(max-width:480px){.widget{height:94vh;min-height:520px;border-radius:14px}}
+</style>
+</head>
+<body>
+<div class="widget" role="application" aria-label="S.E.R.I pembantu maya">
+<header><div class="brand"><div class="logo">♡</div><div><h1>S.E.R.I</h1><div class="sub">Sokongan Emosi, Rujukan dan Informasi</div><div class="sub">Unit Psikologi dan Kaunseling · UiTM Cawangan Perlis</div></div><div class="status">● Sedia membantu</div></div></header>
+<div class="notice"><strong>Makluman:</strong> S.E.R.I menyediakan panduan awal, bukan diagnosis atau pengganti sesi kaunseling. Elakkan berkongsi nama, nombor pelajar, alamat atau maklumat sulit. Perbualan ini tidak dipantau secara langsung oleh pegawai.</div>
+<main class="messages" id="messages" aria-live="polite">
+<div class="msg bot">Assalamualaikum dan hai! 🌷
+Selamat datang ke S.E.R.I — Sokongan Emosi, Rujukan dan Informasi.
+
+Saya di sini untuk membantu anda meneroka emosi, mencuba langkah penjagaan diri dan mengetahui cara mendapatkan sokongan.
+
+Apa yang sedang anda alami hari ini?</div>
+<div class="quick">
+<button data-choice="topic:stres">Saya berasa tertekan</button><button data-choice="topic:sedih">Saya berasa sedih</button><button data-choice="topic:cemas">Saya berasa cemas</button><button data-choice="topic:akademik">Tekanan akademik</button><button data-choice="topic:hubungan">Masalah hubungan</button><button data-choice="topic:kaunseling">Dapatkan kaunseling</button>
+</div></main>
+<form class="composer" id="form"><input id="entry" maxlength="700" autocomplete="off" placeholder="Taip mesej anda..." aria-label="Taip mesej anda"><button class="send" type="submit" aria-label="Hantar">➤</button></form>
+<footer>Unit Psikologi dan Kaunseling · UiTM Cawangan Perlis</footer>
+</div>
+<script>
+const CONTACT={phone:"0199311849",email:"shamsiahm@uitm.edu.my",booking:"https://counselling2u.uitm.edu.my",hours:"Waktu pejabat"};
+const box=document.getElementById('messages'),form=document.getElementById('form'),entry=document.getElementById('entry');
+function add(text,who='bot'){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;box.appendChild(d);box.scrollTop=box.scrollHeight}
+function choices(items){const w=document.createElement('div');w.className='quick';items.forEach(([label,key])=>{const b=document.createElement('button');b.textContent=label;b.dataset.choice=key;w.appendChild(b)});box.appendChild(w);box.scrollTop=box.scrollHeight}
+function contactLinks(){const w=document.createElement('div');w.className='actions';[['Telefon','tel:'+CONTACT.phone],['E-mel','mailto:'+CONTACT.email],['Tempahan kaunseling',CONTACT.booking]].forEach(([t,u])=>{const a=document.createElement('a');a.className='action';a.textContent=t;a.href=u;if(u.startsWith('http')){a.target='_blank';a.rel='noopener'}w.appendChild(a)});box.appendChild(w);box.scrollTop=box.scrollHeight}
+const replies={
+stres:'Terima kasih kerana berkongsi. Tekanan boleh terasa berat apabila banyak perkara berlaku serentak. Cuba berhenti seketika: letakkan kedua-dua kaki di lantai, tarik nafas perlahan selama 4 kiraan dan hembus selama 6 kiraan. Ulang lima kali. Kemudian pilih satu tindakan kecil yang boleh dibuat sekarang.\n\nApakah perkara yang paling membebankan anda ketika ini?',
+sedih:'Saya simpati anda sedang melalui perasaan ini. Anda tidak perlu menyelesaikan semuanya sekaligus. Cuba namakan emosi yang paling kuat dan fikirkan seorang individu yang selamat untuk dihubungi. Jika perasaan ini berlarutan atau mengganggu rutin harian, pertimbangkan untuk mendapatkan sokongan pegawai psikologi.\n\nAdakah perasaan ini baru berlaku atau sudah berlarutan?',
+cemas:'Apabila cemas, cuba teknik 5-4-3-2-1 secara perlahan: kenal pasti 5 perkara yang dilihat, 4 perkara yang boleh disentuh, 3 bunyi yang didengar, 2 bau yang dihidu dan 1 rasa yang disedari. Bernafas dengan selesa; jangan paksa pernafasan.\n\nAdakah anda berasa sedikit lebih stabil?',
+akademik:'Tekanan akademik boleh dipecahkan kepada langkah kecil. Senaraikan tugasan dan tarikh akhir, pilih satu keutamaan, kemudian fokus 20–25 minit sebelum berehat. Jika sesuai, berbincang dengan pensyarah penasihat akademik atau individu yang dipercayai.\n\nCabaran utama anda ialah tugasan bertimbun, sukar fokus, takut gagal atau perkara lain?',
+hubungan:'Konflik hubungan boleh menimbulkan pelbagai emosi. Beri ruang untuk bertenang dan cuba bezakan perkara yang benar-benar berlaku, andaian yang muncul dan perkara yang anda perlukan. Paling penting, adakah anda berasa selamat dalam situasi ini?',
+kaunseling:'Anda boleh mendapatkan maklumat dan membuat tempahan melalui saluran rasmi Unit Psikologi dan Kaunseling UiTM Cawangan Perlis.\n\nWaktu operasi: '+CONTACT.hours+'. Gunakan pautan tempahan atau hubungi unit untuk pengesahan janji temu.'
+};
+function showTopic(key,label,fromUser=true){if(fromUser)add(label,'user');add(replies[key]);if(key==='kaunseling')contactLinks()}
+function crisis(){add('Saya mengambil serius perkara yang anda sampaikan. Adakah anda berada dalam bahaya sekarang, atau bimbang anda mungkin mencederakan diri atau orang lain?');choices([['Ya, saya dalam bahaya sekarang','crisis:urgent'],['Saya ada fikiran mencederakan diri','crisis:thoughts'],['Saya tidak pasti / perlukan bantuan','crisis:unsure']])}
+function safetyReply(k){if(k==='crisis:urgent'){add('Sila hubungi 999 sekarang atau pergi ke Jabatan Kecemasan hospital terdekat. Jika boleh, jangan bersendirian. Minta seseorang yang dipercayai menemani anda dan jauhkan diri daripada apa-apa yang boleh mencederakan anda.');}else{add('Terima kasih kerana berterus terang. Hubungi seseorang yang anda percayai sekarang dan minta mereka bersama anda. Jika anda rasa mungkin bertindak atau tidak dapat kekal selamat, hubungi 999 atau pergi ke Jabatan Kecemasan. Anda juga boleh menghubungi Unit melalui saluran rasmi pada waktu pejabat.');contactLinks()}}
+function respond(raw){const s=raw.trim();if(!s)return;add(s,'user');const t=s.toLowerCase();
+if(/bunuh diri|nak mati|tak mahu hidup|akhiri hidup|mencederakan diri|cederakan diri|self.?harm|suicide/.test(t)){crisis();return}
+if(/kecemasan|dalam bahaya|diugut|dipukul|serangan/.test(t)){add('Jika anda berada dalam bahaya segera, hubungi 999 atau pergi ke Jabatan Kecemasan. Dapatkan bantuan individu yang dipercayai dan pergi ke tempat yang lebih selamat jika boleh.');return}
+let k=null;if(/stres|stress|tertekan|burnout/.test(t))k='stres';else if(/sedih|kecewa|sunyi|menangis/.test(t))k='sedih';else if(/cemas|panik|takut|gelisah|anxiety/.test(t))k='cemas';else if(/akademik|tugasan|assignment|peperiksaan|exam|belajar/.test(t))k='akademik';else if(/keluarga|kawan|pasangan|hubungan|bergaduh/.test(t))k='hubungan';else if(/kaunseling|janji temu|tempahan|pegawai psikologi/.test(t))k='kaunseling';
+if(k){showTopic(k,'',false);return}
+add('Terima kasih kerana berkongsi. Saya masih dalam versi percubaan dan mempunyai panduan terhad. Pilih topik yang paling hampir dengan situasi anda, atau hubungi Unit untuk sokongan lanjut.');
+choices([['Tekanan','topic:stres'],['Emosi sedih','topic:sedih'],['Keresahan','topic:cemas'],['Akademik','topic:akademik'],['Hubungan','topic:hubungan'],['Khidmat kaunseling','topic:kaunseling']])}
+form.addEventListener('submit',e=>{e.preventDefault();const s=entry.value;entry.value='';respond(s)});
+box.addEventListener('click',e=>{const b=e.target.closest('button[data-choice]');if(!b)return;const k=b.dataset.choice,label=b.textContent;if(k.startsWith('crisis:')){add(label,'user');safetyReply(k)}else if(k.startsWith('topic:'))showTopic(k.split(':')[1],label,true)});
+</script>
+</body></html>
